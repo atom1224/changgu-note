@@ -2,7 +2,7 @@
    - 올린 판의 쪽을 기기에 저장해 두고, 인터넷이 안 될 때 저장된 판을 보여 줘요.
    - 쪽은 암호로 잠긴 채로 저장돼요. 기록 서버(다른 주소)로 가는 요청은 건드리지 않아요.
    - 이 파일은 틀이에요. build_offline.py가 판 이름과 파일 목록을 채워 결과 폴더에 써요. */
-var CACHE = 'cn-20261209-1209-bb09942b';
+var CACHE = 'cn-20261209-1417-2617f42a';
 var FILES = ["./index.html", "./about.html", "./ask.html", "./calc.html", "./cardbook.html", "./desk.html", "./find.html", "./guide.html", "./log.html", "./note.html", "./quiz.html", "./fonts/NanumSquareRoundB.woff2", "./fonts/NanumSquareRoundEB.woff2", "./fonts/NanumSquareRoundR.woff2", "./icon.png", "./icon-512.png", "./manifest.webmanifest"];
 var WAIT = 3000; // 쪽(HTML)은 3초까지 새 판을 기다리고, 늦으면 저장된 판
 
