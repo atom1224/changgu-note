@@ -2,7 +2,7 @@
    - 올린 판의 쪽을 기기에 저장해 두고, 인터넷이 안 될 때 저장된 판을 보여 줘요.
    - 쪽은 암호로 잠긴 채로 저장돼요. 기록 서버(다른 주소)로 가는 요청은 건드리지 않아요.
    - 처음 화면·할 일(todo.html)을 포함한 모든 쪽을 미리 받아요. 이 파일은 틀이에요. build_offline.py가 판 이름과 파일 목록을 채워 결과 폴더에 써요. */
-var CACHE = 'cn-V9.2-20261210-1032-dab5fd48'; // 9판부터 판 번호가 앞에 붙어요(cn-V9-날짜-해시). 이름이 바뀌면 옛 판 저장본은 activate에서 지워요
+var CACHE = 'cn-V9.3-20261210-1141-b78f25f7'; // 9판부터 판 번호가 앞에 붙어요(cn-V9-날짜-해시). 이름이 바뀌면 옛 판 저장본은 activate에서 지워요
 var FILES = ["./index.html", "./about.html", "./admin.html", "./ask.html", "./calc.html", "./cardbook.html", "./desk.html", "./find.html", "./guide.html", "./log.html", "./note.html", "./quiz.html", "./shift.html", "./todo.html", "./work.html", "./fonts/NanumSquareRoundB.woff2", "./fonts/NanumSquareRoundEB.woff2", "./fonts/NanumSquareRoundR.woff2", "./icon.png", "./icon-512.png", "./manifest.webmanifest"];
 // 9판: 할 일 쪽(todo.html)은 인터넷이 없어도 적을 수 있게 꼭 미리 받아요(빌드 목록에 빠져도)
 if (FILES.indexOf('./todo.html') < 0) FILES.push('./todo.html');
