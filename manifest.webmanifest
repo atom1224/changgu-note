@@ -1,7 +1,7 @@
 {
-  "name": "창구 노트",
-  "short_name": "창구 노트",
-  "description": "활동지원 창구에서 바로 꺼내 쓰는 카드·계산기·퀴즈",
+  "name": "문창구",
+  "short_name": "문창구",
+  "description": "장애인·아동·지역사회서비스 창구에서 바로 꺼내 쓰는 업무 한 장·기록·계산기",
   "lang": "ko",
   "start_url": "./index.html",
   "scope": "./",
