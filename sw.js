@@ -2,8 +2,8 @@
    - 올린 판의 쪽을 기기에 저장해 두고, 인터넷이 안 될 때 저장된 판을 보여 줘요.
    - 쪽은 암호로 잠긴 채로 저장돼요. 기록 서버(다른 주소)로 가는 요청은 건드리지 않아요.
    - 처음 화면·할 일(todo.html)을 포함한 모든 쪽을 미리 받아요. 이 파일은 틀이에요. build_offline.py가 판 이름과 파일 목록을 채워 결과 폴더에 써요. */
-var CACHE = 'cn-V10.2-20261210-2332-44598978'; // 9판부터 판 번호가 앞에 붙어요(cn-V9-날짜-해시). 이름이 바뀌면 옛 판 저장본은 activate에서 지워요
-var FILES = ["./index.html", "./about.html", "./admin.html", "./ask.html", "./calc.html", "./cardbook.html", "./desk.html", "./find.html", "./guide.html", "./line.html", "./log.html", "./note.html", "./quiz.html", "./shift.html", "./todo.html", "./work.html", "./fonts/NanumSquareRoundB.woff2", "./fonts/NanumSquareRoundEB.woff2", "./fonts/NanumSquareRoundR.woff2", "./fonts/skin-blackhan.woff2", "./fonts/skin-coding-b.woff2", "./fonts/skin-coding-r.woff2", "./fonts/skin-dohyeon.woff2", "./fonts/skin-gaegu.woff2", "./fonts/skin-gowun.woff2", "./fonts/skin-hahmlet.woff2", "./icon.png", "./icon-512.png", "./manifest.webmanifest"];
+var CACHE = 'cn-V10.3-20261211-2147-dc3070e4'; // 9판부터 판 번호가 앞에 붙어요(cn-V9-날짜-해시). 이름이 바뀌면 옛 판 저장본은 activate에서 지워요
+var FILES = ["./index.html", "./about.html", "./admin.html", "./ask.html", "./calc.html", "./cardbook.html", "./desk.html", "./find.html", "./guide.html", "./line.html", "./log.html", "./note.html", "./quiz.html", "./shift.html", "./todo.html", "./work.html", "./fonts/NanumSquareRoundB.woff2", "./fonts/NanumSquareRoundEB.woff2", "./fonts/NanumSquareRoundR.woff2", "./fonts/skin-blackhan.woff2", "./fonts/skin-coding-b.woff2", "./fonts/skin-coding-r.woff2", "./fonts/skin-dohyeon.woff2", "./fonts/skin-gaegu.woff2", "./fonts/skin-gowun.woff2", "./fonts/skin-hahmlet.woff2", "./books/care.bin", "./books/child.bin", "./books/csi.bin", "./books/ddact.bin", "./books/ddsup.bin", "./books/dfam.bin", "./books/dis1.bin", "./books/dis2.bin", "./books/first.bin", "./books/idol.bin", "./books/parent.bin", "./books/pension.bin", "./icon.png", "./icon-512.png", "./manifest.webmanifest"];
 // 9판: 할 일 쪽(todo.html)은 인터넷이 없어도 적을 수 있게 꼭 미리 받아요(빌드 목록에 빠져도)
 // 코드 리뷰(12-10): 꼭 있어야 하는 쪽(빌드 목록에 실제로 든 것만). 새 판을 깔 때 이 쪽을 새로도 못 받고 옛 저장본에도 없으면 새 판을 깔지 않아요(옛 판이 그대로 일해요)
 var CORE = ['./index.html', './todo.html', './log.html'].filter(function (f) { return FILES.indexOf(f) >= 0; });
@@ -13,6 +13,9 @@ if (FILES.indexOf('./line.html') < 0) FILES.push('./line.html');
 // 10판 테마 글꼴(fonts/skin-*.woff2, 7개 약 470KB)은 미리 받지 않아요: 고른 테마가 처음 쓸 때 받아 이 판 저장본에 넣어요(아래 asset).
 // 판이 바뀌면 옛 저장본과 함께 지워지고, 다음에 쓸 때 다시 받아요. 인터넷이 없으면 그동안 NSRound로 보여요(글꼴만 바뀜, 내용은 그대로).
 FILES = FILES.filter(function (f) { return f.indexOf('./fonts/skin-') !== 0; });
+// V10.3 지침 찾기 12권: 잠근 권 자료 books/*.bin(합쳐 몇 MB)도 목록에 들어 있어 미리 받아요. 꼭 있어야 하는 쪽(CORE)은 아니라서,
+// 깔리는 도중 못 받으면 옛 판 저장본에서 베껴 오고(oldCopy, 그 판의 salt가 파일 안에 있어 그대로 풀려요) 그것도 없으면 빈 채로 깔려요.
+// 빈 권은 지침 찾기가 쓸 때 asset()으로 받아 이 판 저장본에 넣어요.
 var WAIT = 3000; // 쪽(HTML)은 3초까지 새 판을 기다리고, 늦으면 저장된 판
 
 function oldCopy(f) { // 옛 판 저장본(다른 cn- 칸)에 있는 같은 파일. 없으면 null
